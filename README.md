@@ -182,9 +182,7 @@ Three classification pipelines were benchmarked using a shared `ColumnTransforme
 ├── week4_feature_importance.png      # Top 10 most important features chart
 └── README.md                         # Project documentation
 
----
-
-##
+```
 ### Install Dependencies
 Bash
 pip install pandas numpy scikit-learn matplotlib seaborn joblib

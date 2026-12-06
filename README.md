@@ -38,11 +38,11 @@ This repository contains the data cleaning pipeline, raw and cleaned HR datasets
 # Week 2: Statistical Analysis & Trend Identification — HR Data Analyst Internship
 
 ## Overview
-This folder/repository contains the statistical exploration, hypothesis testing, visualizations, and summary workbook for **Week 2: Statistical Analysis & Trend Identification** of the HR Data Analyst Internship. Using the cleaned HR dataset (`3,000` employee records across `40` columns), this analysis evaluates central tendency, variability, department-level patterns, correlations with employee ratings, and statistical hypothesis tests.
+This folder contains the statistical exploration, hypothesis testing, visualizations, and summary workbook for **Week 2: Statistical Analysis & Trend Identification** of the HR Data Analyst Internship. Using the cleaned HR dataset (`3,000` employee records across `40` columns), this analysis evaluates central tendency, variability, department-level patterns, correlations with employee ratings, and statistical hypothesis tests.
 
-## Repository Structure
+## Folder Structure (`Week2/`)
 - `week2.ipynb` — Google Colab notebook containing descriptive statistics, department aggregations, correlation analysis, hypothesis tests, and chart generation.
-- `Week2_HR_Statistical_Analysis.xlsx` — Excel workbook containing statistical summary tables and cross-tabulations.
+- `Week2_HR_Statistical_Analysis.xlsx` — Excel workbook containing statistical summary tables and cross-tabulations (if placed inside `Week2/`).
 - `chart1_training_cost_dist.png` — Histogram with KDE showing training cost distribution.
 - `chart2_tenure_by_department.png` — Box plot comparing employee tenure across departments.
 - `chart3_rating_engagement_dept.png` — Grouped bar chart comparing average rating and engagement score by department.
@@ -67,6 +67,6 @@ This folder/repository contains the statistical exploration, hypothesis testing,
   - **Mann-Whitney U Test (`Engagement Score`: Active vs Non-Active):** `U = 678590.0`, `p = 0.4855` (no statistically significant difference between groups).
 
 ## How to Run (Google Colab / Python)
-1. Open `week2.ipynb` in **Google Colab** (or Jupyter/Python).
+1. Open `Week2/week2.ipynb` in **Google Colab** (or Jupyter/Python).
 2. Ensure `Cleaned_HR_Dataset_Detailed.csv` is available in the working environment.
-3. Run all cells (`Runtime -> Run all`) to reproduce the statistics, generate `Week2_HR_Statistical_Analysis.xlsx`, and export the chart images.
+3. Run all cells (`Runtime -> Run all`) to reproduce the statistics, generate `Week2_HR_Statistical_Analysis.xlsx`, and export `chart1_training_cost_dist.png` through `chart4_rating_correlations.png`.

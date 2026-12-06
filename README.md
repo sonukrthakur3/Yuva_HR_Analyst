@@ -33,7 +33,7 @@ This repository contains the data cleaning pipeline, raw and cleaned HR datasets
 2. Upload `Messy_HR_Dataset_Detailed.csv` when prompted or keep it in the working directory.
 3. Run all cells sequentially (`Runtime -> Run all`) to generate `Cleaned_HR_Dataset_Detailed.csv` and print validation summaries.
 
-
+##
 
 # Week 2: Statistical Analysis & Trend Identification — HR Data Analyst Internship
 

@@ -80,7 +80,7 @@ This folder contains the statistical exploration, hypothesis testing, visualizat
 This folder contains the executive HR visualization dashboard and storytelling code for **Week 3: Data Visualization & Reporting** of the HR Data Analyst Internship. Using the cleaned workforce dataset (`3,000` employees across `40` columns), this deliverable translates statistical findings into a clean, executive-ready dashboard tailored for both technical and non-technical HR stakeholders.
 
 ## Dashboard Preview
-![HR Analytics Executive Dashboard](Week/Week3_HR_Executive_Dashboard.png)
+![HR Analytics Executive Dashboard](Week3/Week3_HR_Executive_Dashboard.png)
 
 ## Folder Structure (`Week3/`)
 - `week3.ipynb` — Google Colab notebook generating the 5-panel HR Analytics Executive Dashboard and exporting the high-resolution dashboard image.

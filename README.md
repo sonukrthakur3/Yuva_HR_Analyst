@@ -32,3 +32,41 @@ This repository contains the data cleaning pipeline, raw and cleaned HR datasets
 1. Open `week1.ipynb` in **Google Colab** (or run it locally in Jupyter/Python).
 2. Upload `Messy_HR_Dataset_Detailed.csv` when prompted or keep it in the working directory.
 3. Run all cells sequentially (`Runtime -> Run all`) to generate `Cleaned_HR_Dataset_Detailed.csv` and print validation summaries.
+
+
+
+# Week 2: Statistical Analysis & Trend Identification — HR Data Analyst Internship
+
+## Overview
+This folder/repository contains the statistical exploration, hypothesis testing, visualizations, and summary workbook for **Week 2: Statistical Analysis & Trend Identification** of the HR Data Analyst Internship. Using the cleaned HR dataset (`3,000` employee records across `40` columns), this analysis evaluates central tendency, variability, department-level patterns, correlations with employee ratings, and statistical hypothesis tests.
+
+## Repository Structure
+- `week2.ipynb` — Google Colab notebook containing descriptive statistics, department aggregations, correlation analysis, hypothesis tests, and chart generation.
+- `Week2_HR_Statistical_Analysis.xlsx` — Excel workbook containing statistical summary tables and cross-tabulations.
+- `chart1_training_cost_dist.png` — Histogram with KDE showing training cost distribution.
+- `chart2_tenure_by_department.png` — Box plot comparing employee tenure across departments.
+- `chart3_rating_engagement_dept.png` — Grouped bar chart comparing average rating and engagement score by department.
+- `chart4_rating_correlations.png` — Horizontal bar chart showing Pearson correlation coefficients with `Current Employee Rating`.
+
+## Descriptive Statistics Highlights (n = 3,000)
+- **Age (`Age_Years`):** Mean `55.24`, Median `54.90`, Std Dev `17.69`, IQR `31.30`, Range `25.40` – `85.30`, Skewness `0.002`
+- **Tenure (`Tenure_Years`):** Mean `3.52`, Median `3.50`, Std Dev `2.58`, IQR `4.68`, Range `0.00` – `8.33`, Skewness `0.238`
+- **Current Employee Rating:** Mean `2.97`, Median `3.00`, Std Dev `1.02`, IQR `1.00`, Range `1.00` – `5.00`, Skewness `0.060`
+- **Engagement Score:** Mean `2.94`, Median `3.00`, Std Dev `1.43`, IQR `2.00`, Range `1.00` – `5.00`, Skewness `0.054`
+- **Satisfaction Score:** Mean `3.02`, Median `3.00`, Std Dev `1.41`, IQR `2.00`, Range `1.00` – `5.00`, Skewness `-0.038`
+- **Work-Life Balance Score:** Mean `2.99`, Median `3.00`, Std Dev `1.41`, IQR `2.00`, Range `1.00` – `5.00`, Skewness `0.009`
+- **Training Duration (Days):** Mean `2.98`, Median `3.00`, Std Dev `1.42`, IQR `2.00`, Range `1.00` – `5.00`, Skewness `0.026`
+- **Training Cost:** Mean `558.63`, Median `572.13`, Std Dev `263.22`, IQR `459.40`, Range `100.04` – `999.97`, Skewness `-0.070`
+
+## Key Analytical & Inferential Findings
+- **Department Trends:** Headcount is concentrated in **Production** (`2,020`), **IT/IS** (`430`), and **Sales** (`331`), while **Executive Office** (`24`) shows a lower median tenure (`~1.85` years) and a few upper tenure outliers.
+- **Correlation with Performance Rating:** Linear (Pearson `r`) and rank (Spearman `ρ`) correlations between `Current Employee Rating` and metrics such as `Work-Life Balance Score` (`r = 0.0324`, `p = 0.0761`), `Engagement Score` (`r = 0.0214`, `p = 0.2413`), `Satisfaction Score` (`r = -0.0291`, `p = 0.1106`), `Tenure_Years` (`r = -0.0100`, `p = 0.5836`), and `Training Cost` (`r = 0.0091`, `p = 0.6194`) are weak and statistically non-significant at $\alpha = 0.05$.
+- **Hypothesis Testing ($\alpha = 0.05$):**
+  - **One-Way ANOVA (`Current Employee Rating` by `DepartmentType`):** `F = 0.5847`, `p = 0.7118` (no statistically significant difference across departments).
+  - **Chi-Square Test (`Training Outcome` vs `Performance Score`):** `χ² = 7.9356`, `df = 9`, `p = 0.5406` (no significant association observed).
+  - **Mann-Whitney U Test (`Engagement Score`: Active vs Non-Active):** `U = 678590.0`, `p = 0.4855` (no statistically significant difference between groups).
+
+## How to Run (Google Colab / Python)
+1. Open `week2.ipynb` in **Google Colab** (or Jupyter/Python).
+2. Ensure `Cleaned_HR_Dataset_Detailed.csv` is available in the working environment.
+3. Run all cells (`Runtime -> Run all`) to reproduce the statistics, generate `Week2_HR_Statistical_Analysis.xlsx`, and export the chart images.

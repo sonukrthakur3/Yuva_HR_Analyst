@@ -70,3 +70,37 @@ This folder contains the statistical exploration, hypothesis testing, visualizat
 1. Open `Week2/week2.ipynb` in **Google Colab** (or Jupyter/Python).
 2. Ensure `Cleaned_HR_Dataset_Detailed.csv` is available in the working environment.
 3. Run all cells (`Runtime -> Run all`) to reproduce the statistics, generate `Week2_HR_Statistical_Analysis.xlsx`, and export `chart1_training_cost_dist.png` through `chart4_rating_correlations.png`.
+   
+
+
+##
+# Week 3: Data Visualization & Reporting — HR Data Analyst Internship
+
+## Overview
+This folder contains the executive HR visualization dashboard and storytelling code for **Week 3: Data Visualization & Reporting** of the HR Data Analyst Internship. Using the cleaned workforce dataset (`3,000` employees across `40` columns), this deliverable translates statistical findings into a clean, executive-ready dashboard tailored for both technical and non-technical HR stakeholders.
+
+## Dashboard Preview
+![HR Analytics Executive Dashboard](Week3_HR_Executive_Dashboard.png)
+
+## Folder Structure (`Week3/`)
+- `week3.ipynb` — Google Colab notebook generating the 5-panel HR Analytics Executive Dashboard and exporting the high-resolution dashboard image.
+- `Week3_HR_Executive_Dashboard.png` — Static executive dashboard showcasing key HR KPIs, headcount composition, performance tiers, department experience scores, training outcomes, and tenure distribution.
+
+## Dashboard Components & Design Rationale
+1. **Executive KPI Banner:** Highlights top-level workforce health metrics at a glance (`3,000` Total Employees, `81.9%` Active Rate, `2.97/5.0` Average Rating, `2.94/5.0` Average Engagement, `3.52` Years Average Tenure, and `$558.63` Average Training Cost).
+2. **Workforce Headcount by Department (Stacked Horizontal Bar Chart):** Compares active vs. inactive/exited employees across departments, highlighting workforce concentration in **Production** (`2,020`), **IT/IS** (`430`), and **Sales** (`331`).
+3. **Performance Rating Tier Distribution (Annotated Bar Chart):** Shows both employee counts and percentage shares across performance tiers (`78.7%` **Fully Meets**, `12.3%` **Exceeds**, `5.9%` **Needs Improvement**, and `3.1%` **PIP**) so HR can quickly size coaching and recognition needs.
+4. **Mean Experience Scores by Department (Heatmap):** Uses color intensity and direct numeric annotations across Rating, Engagement, Satisfaction, and Work-Life Balance (`1–5` scale) to reveal outliers—specifically lower satisfaction in **Admin Offices** (`2.51`).
+5. **Training Program Outcomes Across Workforce (Grouped Bar Chart):** Tracks `Completed`, `Passed`, `Incomplete`, and `Failed` counts across five core training programs, highlighting higher incomplete/failure volume in **Technical Skills** and **Project Management**.
+6. **Tenure (Years) by Employee Status (Box Plot):** Compares tenure distributions across employee statuses, showing that **Active** employees have a substantially higher median tenure (`~4.1` years) than exited/non-active groups (`~1.0`–`1.2` years).
+
+## Actionable HR Recommendations
+- **Early-Tenure Retention Focus:** Since non-active and exited employees show much shorter median tenure than active staff, strengthen onboarding, manager check-ins, and role clarity during the first 12–18 months.
+- **Targeted Department Pulse Check:** Conduct focused feedback sessions in **Admin Offices** (`2.51` average satisfaction) to address localized workflow or support bottlenecks.
+- **Training Delivery Support:** Review curriculum pacing and hands-on mentoring for **Technical Skills** and **Project Management** programs where `Incomplete` and `Failed` outcomes are elevated.
+- **Structured Coaching for Bottom 9%:** Pair the `270` employees in **Needs Improvement** (`177`) and **PIP** (`93`) tiers with milestone-based coaching plans.
+
+## How to Run (Google Colab / Python)
+1. Open `Week3/week3.ipynb` in **Google Colab** (or Jupyter/Python).
+2. Ensure `Cleaned_HR_Dataset_Detailed.csv` is available in the working directory.
+3. Run all cells (`Runtime -> Run all`) to generate and download `Week3_HR_Executive_Dashboard.png`.

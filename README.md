@@ -104,3 +104,97 @@ This folder contains the executive HR visualization dashboard and storytelling c
 1. Open `Week3/week3.ipynb` in **Google Colab** (or Jupyter/Python).
 2. Ensure `Cleaned_HR_Dataset_Detailed.csv` is available in the working directory.
 3. Run all cells (`Runtime -> Run all`) to generate and download `Week3_HR_Executive_Dashboard.png`.
+
+
+##
+# Employee Turnover & Non-Active Prediction (HR Analytics)
+
+An end-to-end machine learning pipeline built in Python (`scikit-learn`) to predict employee non-active / turnover status (`Is_Non_Active`) using demographic, tenure, engagement, satisfaction, work-life balance, performance, and training features.
+
+---
+
+## Project Overview
+
+- **Target Variable:** `Is_Non_Active` (`1` = Non-Active / Exited / Inactive where `EmployeeStatus != "Active"`, `0` = Active)
+- **Input Dataset:** `Cleaned_HR_Dataset_Detailed.csv`
+- **Train / Test Split:** Stratified 80/20 split (`random_state=42`, test set `n = 600`)
+- **Validation Strategy:** 5-Fold Stratified Cross-Validation (`StratifiedKFold`, scoring by `ROC-AUC`)
+- **Saved Model Artifact:** `week4_hr_turnover_model.joblib` (Gradient Boosting pipeline with preprocessing)
+
+---
+
+## Features Used
+
+### Numerical Features (`StandardScaler`)
+- `Age_Years`
+- `Tenure_Years`
+- `Current Employee Rating`
+- `Engagement Score`
+- `Satisfaction Score`
+- `Work-Life Balance Score`
+- `Training Duration(Days)`
+- `Training Cost`
+
+### Categorical Features (`OneHotEncoder(handle_unknown="ignore")`)
+- `DepartmentType`
+- `EmployeeType`
+- `PayZone`
+- `EmployeeClassificationType`
+- `GenderCode`
+- `Performance Score`
+- `Training Type`
+- `Training Outcome`
+
+---
+
+## Models & Evaluation Results
+
+Three classification pipelines were benchmarked using a shared `ColumnTransformer` preprocessing step:
+
+| Model | 5-Fold CV ROC-AUC | Test Accuracy | Test ROC-AUC | Precision (Class 1) | Recall (Class 1) | F1-Score (Class 1) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Logistic Regression** | `0.8137 (+/- 0.0088)` | `0.8183` | `0.8112` | `0.4865` | `0.1667` | `0.2483` |
+| **Random Forest** | `0.8235 (+/- 0.0221)` | `0.8200` | `0.8181` | `0.0000` | `0.0000` | `0.0000` |
+| **Gradient Boosting** *(Selected)* | **`0.8275 (+/- 0.0248)`** | **`0.8350`** | **`0.8272`** | **`0.6667`** | **`0.1667`** | **`0.2667`** |
+
+### Confusion Matrix — Gradient Boosting (Test Set, `n = 600`)
+
+| | Predicted: Active (`0`) | Predicted: Non-Active (`1`) |
+| :--- | :---: | :---: |
+| **Actual: Active (`0`)** | `483` | `9` |
+| **Actual: Non-Active (`1`)** | `90` | `18` |
+
+### Classification Report Summary
+- **Active (`0`)** (`support = 492`): Precision `0.84`, Recall `0.98`, F1-Score `0.91`
+- **Non-Active (`1`)** (`support = 108`): Precision `0.67`, Recall `0.17`, F1-Score `0.27`
+- **Overall Accuracy:** `0.83` (`macro avg` F1: `0.59`, `weighted avg` F1: `0.79`)
+
+> **Key Takeaway:** Gradient Boosting achieved the strongest ranking and discrimination performance (`0.8275` CV ROC-AUC and `0.8272` Test ROC-AUC) and highest precision (`0.67`) on non-active employees. However, because `Non-Active (1)` is the minority class (`108` out of `600` test records) and default `0.5` probability thresholding favors high specificity (`0.98` recall on Active), tuning the classification threshold or applying class-imbalance techniques can improve minority-class recall in future iterations.
+
+---
+
+## Repository Structure
+
+```text
+├── Cleaned_HR_Dataset_Detailed.csv   # Cleaned HR dataset
+├── week4_hr_turnover_model.joblib    # Serialized Gradient Boosting pipeline
+├── week4_model_evaluation.png        # ROC curves & Confusion Matrix visualization
+├── week4_feature_importance.png      # Top 10 most important features chart
+└── README.md                         # Project documentation
+
+
+##
+### Install Dependencies
+Bash
+pip install pandas numpy scikit-learn matplotlib seaborn joblib
+
+### Load Saved Pipeline for Inference
+Python
+import joblib
+import pandas as pd
+
+model = joblib.load("week4_hr_turnover_model.joblib")
+
+# Example: pass a DataFrame `new_employees` containing the required feature columns
+predictions = model.predict(new_employees)
+probabilities = model.predict_proba(new_employees)[:, 1]
